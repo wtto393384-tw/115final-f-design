@@ -191,96 +191,221 @@ img {
 .cloud {
     position: absolute;
     z-index: 2;
-    width: 210px;
-    height: 58px;
+    width: var(--w);
+    height: calc(var(--w) * 0.26);
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.78);
-    filter: blur(1px);
-    animation: cloudMove 8s ease-in-out infinite alternate;
+    background: rgba(245, 251, 253, var(--alpha));
+    filter: blur(var(--blur));
+    opacity: var(--opacity);
+    animation: cloudMove var(--speed) ease-in-out infinite alternate;
+    box-shadow:
+        calc(var(--w) * -0.14) calc(var(--w) * 0.02) calc(var(--w) * 0.03) rgba(255, 255, 255, calc(var(--alpha) * 0.45)),
+        calc(var(--w) * 0.18) calc(var(--w) * -0.01) calc(var(--w) * 0.04) rgba(255, 255, 255, calc(var(--alpha) * 0.34));
 }
 
 .cloud::before,
-.cloud::after {
+.cloud::after,
+.cloud span,
+.cloud i {
     content: "";
     position: absolute;
-    background: inherit;
+    bottom: var(--b);
     border-radius: 50%;
+    background: inherit;
 }
 
 .cloud::before {
-    width: 84px;
-    height: 84px;
-    left: 36px;
-    top: -38px;
+    --b: 8%;
+    left: 12%;
+    width: 42%;
+    height: 146%;
+    opacity: 0.92;
 }
 
 .cloud::after {
-    width: 102px;
-    height: 102px;
-    right: 30px;
-    top: -54px;
+    --b: 6%;
+    right: 8%;
+    width: 48%;
+    height: 174%;
+    opacity: 0.76;
+}
+
+.cloud span {
+    --b: 24%;
+    left: 39%;
+    width: 36%;
+    height: 126%;
+    opacity: 0.68;
+}
+
+.cloud i {
+    --b: 1%;
+    left: 61%;
+    width: 24%;
+    height: 82%;
+    opacity: 0.45;
 }
 
 .cloud-one {
-    top: 18%;
-    left: 8%;
+    --w: 250px;
+    --speed: 7s;
+    --alpha: 0.86;
+    --opacity: 0.9;
+    --blur: 1.8px;
+    top: 8%;
+    left: 6%;
 }
 
 .cloud-two {
-    top: 30%;
-    right: 10%;
-    width: 250px;
-    opacity: 0.66;
-    animation-duration: 10s;
+    --w: 210px;
+    --speed: 9s;
+    --alpha: 0.56;
+    --opacity: 0.72;
+    --blur: 2.3px;
+    top: 4%;
+    right: 26%;
+    animation-direction: alternate-reverse;
 }
 
 .cloud-three {
-    top: 12%;
-    right: 34%;
-    width: 160px;
-    opacity: 0.48;
-    animation-duration: 9s;
+    --w: 290px;
+    --speed: 8.2s;
+    --alpha: 0.48;
+    --opacity: 0.76;
+    --blur: 2px;
+    top: 20%;
+    right: 3%;
+}
+
+.cloud-four {
+    --w: 170px;
+    --speed: 6.5s;
+    --alpha: 0.44;
+    --opacity: 0.56;
+    --blur: 2.8px;
+    top: 24%;
+    left: 24%;
+    animation-direction: alternate-reverse;
+}
+
+.cloud-five {
+    --w: 150px;
+    --speed: 7.8s;
+    --alpha: 0.38;
+    --opacity: 0.5;
+    --blur: 3px;
+    top: 13%;
+    right: 13%;
 }
 
 .sun-glow {
     position: absolute;
-    top: 16%;
+    top: 8%;
     left: 50%;
-    width: 260px;
-    height: 260px;
+    width: clamp(320px, 34vw, 620px);
+    height: clamp(320px, 34vw, 620px);
     transform: translateX(-50%);
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 223, 151, 0.55), transparent 68%);
+    background:
+        radial-gradient(circle, rgba(255, 235, 156, 0.72) 0%, rgba(255, 229, 137, 0.34) 24%, rgba(255, 229, 137, 0.13) 48%, rgba(255, 229, 137, 0) 76%);
+    filter: blur(18px);
+    animation: sunBreath 6.4s ease-in-out infinite;
 }
 
 .wave {
     position: absolute;
-    left: -10%;
-    bottom: -40px;
-    width: 120%;
-    height: 170px;
-    border-radius: 50% 50% 0 0;
+    left: 0;
+    bottom: -2px;
+    width: 200%;
+    height: 180px;
+    background-repeat: repeat-x;
+    background-size: 50% 100%;
+    transform-origin: center bottom;
 }
 
 .wave-back {
-    background: rgba(219, 238, 239, 0.35);
-    animation: waveMove 7s ease-in-out infinite alternate;
+    z-index: 2;
+    bottom: 42px;
+    opacity: 0.46;
+    background-image: url("data:image/svg+xml,%3Csvg width='1200' height='180' viewBox='0 0 1200 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 72 C140 20 230 126 380 72 C530 18 635 120 785 72 C930 24 1040 118 1200 72 L1200 180 L0 180 Z' fill='%237dc4d4'/%3E%3C/svg%3E");
+    animation: waveSlide 13s linear infinite, waveFloat 4.8s ease-in-out infinite alternate;
+}
+
+.wave-mid {
+    z-index: 3;
+    bottom: 18px;
+    opacity: 0.66;
+    background-image: url("data:image/svg+xml,%3Csvg width='1200' height='180' viewBox='0 0 1200 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 88 C120 42 245 126 390 82 C540 36 650 128 805 82 C960 38 1070 122 1200 84 L1200 180 L0 180 Z' fill='%233f94aa'/%3E%3C/svg%3E");
+    animation: waveSlide 9s linear infinite reverse, waveFloat 3.6s ease-in-out infinite alternate;
 }
 
 .wave-front {
-    bottom: -82px;
-    background: rgba(255, 250, 240, 0.95);
-    animation: waveMove 5s ease-in-out infinite alternate-reverse;
+    z-index: 4;
+    opacity: 0.88;
+    background-image: url("data:image/svg+xml,%3Csvg width='1200' height='180' viewBox='0 0 1200 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 102 C145 55 270 135 420 96 C560 60 700 132 850 94 C1000 56 1095 130 1200 98 L1200 180 L0 180 Z' fill='%230b3442'/%3E%3C/svg%3E");
+    animation: waveSlide 6.8s linear infinite, waveFloat 2.8s ease-in-out infinite alternate;
+}
+
+.foam {
+    position: absolute;
+    z-index: 6;
+    left: 0;
+    bottom: 120px;
+    width: 200%;
+    height: 20px;
+    opacity: 0.7;
+    background-image: linear-gradient(90deg, transparent 0 8%, rgba(255, 255, 255, 0.58) 11%, transparent 16%, transparent 27%, rgba(255, 255, 255, 0.4) 32%, transparent 38%, transparent 50%);
+    background-size: 520px 100%;
+    animation: foamMove 5s linear infinite;
+}
+
+@keyframes sunBreath {
+    0%, 100% {
+        opacity: 0.46;
+        transform: translateX(-50%) scale(0.96);
+    }
+    50% {
+        opacity: 0.76;
+        transform: translateX(-50%) scale(1.06);
+    }
 }
 
 @keyframes cloudMove {
-    from { transform: translateX(-28px); }
-    to { transform: translateX(46px); }
+    from {
+        margin-left: -34px;
+        margin-top: -3px;
+    }
+    to {
+        margin-left: 68px;
+        margin-top: 8px;
+    }
 }
 
-@keyframes waveMove {
-    from { transform: translateX(-24px); }
-    to { transform: translateX(24px); }
+@keyframes waveSlide {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes waveFloat {
+    from {
+        margin-bottom: -6px;
+    }
+    to {
+        margin-bottom: 10px;
+    }
+}
+
+@keyframes foamMove {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-520px);
+    }
 }
 
 .slogan {
@@ -792,5 +917,14 @@ footer {
 
     .cloud {
         transform: scale(0.72);
+    }
+
+    .cloud-four,
+    .cloud-five {
+        display: none;
+    }
+
+    .wave {
+        height: 138px;
     }
 }
