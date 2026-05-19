@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liu的高級海鮮食材</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="回到首頁">
+            <span class="brand-mark">L</span>
+            <span class="brand-text">Liu的高級海鮮食材</span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-label="開啟選單" aria-controls="siteMenu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="site-menu" id="siteMenu" aria-label="主要導覽">
+            <a href="index.html">首頁</a>
+            <a href="news.html">最新消息</a>
+            <a href="stores.html">門市據點</a>
+            <a href="member.html">會員專區</a>
+            <a href="login.html">登入</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="ocean-hero">
+            <div class="cloud cloud-one"></div>
+            <div class="cloud cloud-two"></div>
+            <div class="cloud cloud-three"></div>
+            <div class="sun-glow"></div>
+            <div class="hero-content">
+                <p class="eyebrow">Premium Seafood Selection</p>
+                <h1>從冷冽海域直送餐桌的高級海鮮</h1>
+                <p class="hero-copy">嚴選帝王蟹、皇帝蟹、松葉蟹與生食級鮮味，為宴席、餐廳與家庭餐桌保留最精緻的一口海洋。</p>
+                <a class="hero-button" href="#products">瀏覽精選食材</a>
+            </div>
+            <div class="wave wave-back"></div>
+            <div class="wave wave-front"></div>
+        </section>
+
+        <section class="slogan">
+            <blockquote>嚴選產地、低溫配送、精緻呈現，讓每一道料理都保有海潮般清亮的鮮甜。</blockquote>
+        </section>
+
+        <section class="products-section" id="products">
+            <div class="section-heading">
+                <p class="eyebrow">Chef's Choice</p>
+                <h2>六款高級海鮮食材</h2>
+            </div>
+
+            <div class="product-grid">
+                <article class="product-card">
+                    <button type="button" onclick="analyzeSeafood('images/king-crab.jpg')" aria-label="分析帝王蟹">
+                        <img src="images/king-crab.jpg" alt="帝王蟹">
+                    </button>
+                    <div class="product-copy">
+                        <p class="tag">極上海味</p>
+                        <h3>帝王蟹</h3>
+                        <p>肉質飽滿厚實，適合清蒸、炭烤與高級海鮮拼盤。</p>
+                    </div>
+                </article>
+
+                <article class="product-card accent-gold">
+                    <button type="button" onclick="analyzeSeafood('images/emperor-crab.jpg')" aria-label="分析皇帝蟹">
+                        <img src="images/emperor-crab.jpg" alt="皇帝蟹">
+                    </button>
+                    <div class="product-copy">
+                        <p class="tag">珍稀蟹王</p>
+                        <h3>皇帝蟹</h3>
+                        <p>巨大蟹身與濃郁蟹香，適合宴席主菜與高級餐廳料理。</p>
+                    </div>
+                </article>
+
+                <article class="product-card accent-teal">
+                    <button type="button" onclick="analyzeSeafood('images/matsuba-crab.jpg')" aria-label="分析松葉蟹">
+                        <img src="images/matsuba-crab.jpg" alt="松葉蟹">
+                    </button>
+                    <div class="product-copy">
+                        <p class="tag">冬季名品</p>
+                        <h3>松葉蟹</h3>
+                        <p>蟹腿纖細鮮甜，口感清雅，適合鍋物與冷盤呈現。</p>
+                    </div>
+                </article>
+
+                <article class="product-card accent-coral">
+                    <button type="button" onclick="analyzeSeafood('images/angel-red-shrimp.jpg')" aria-label="分析天使紅蝦">
+                        <img src="images/angel-red-shrimp.jpg" alt="天使紅蝦">
+                    </button>
+                    <div class="product-copy">
+                        <p class="tag">深海紅寶石</p>
+                        <h3>天使紅蝦</h3>
+                        <p>蝦膏濃郁、甜度鮮明，適合炙燒、刺身與西式料理。</p>
+                    </div>
+                </article>
+
+                <article class="product-card accent-cream">
+                    <button type="button" onclick="analyzeSeafood('images/japanese-scallop.jpg')" aria-label="分析日本生食級干貝">
+                        <img src="images/japanese-scallop.jpg" alt="日本生食級干貝">
+                    </button>
+                    <div class="product-copy">
+                        <p class="tag">生食級鮮甜</p>
+                        <h3>日本生食級干貝</h3>
+                        <p>口感柔嫩細緻，入口帶自然甜味，適合刺身與炙燒。</p>
+                    </div>
+                </article>
+
+                <article class="product-card accent-ink">
+                    <button type="button" onclick="analyzeSeafood('images/giant-grouper.jpg')" aria-label="分析龍膽石斑">
+                        <img src="images/giant-grouper.jpg" alt="龍膽石斑">
+                    </button>
+                    <div class="product-copy">
+                        <p class="tag">頂級宴席魚</p>
+                        <h3>龍膽石斑</h3>
+                        <p>魚肉厚實富彈性，膠質豐富，適合清蒸、砂鍋與火鍋。</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="newsletter">
+            <h2>訂閱最新到貨通知</h2>
+            <p>輸入 Email 後，可收到高級海鮮批次、節慶禮盒與會員限定優惠資訊。</p>
+            <form>
+                <input type="email" placeholder="請輸入您的 Email" required>
+                <button type="submit">送出</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>Copyright © 2026 Liu的高級海鮮食材 All Rights Reserved.</p>
+        <p class="image-credit">
+            圖片來源：
+            <a href="https://commons.wikimedia.org/wiki/File:Alaskan_King_Crab.jpg" target="_blank" rel="noreferrer">帝王蟹</a>
+            <a href="https://commons.wikimedia.org/wiki/File:Tasmanian_Giant_Crab.jpg" target="_blank" rel="noreferrer">皇帝蟹</a>
+            <a href="https://commons.wikimedia.org/wiki/File:Matsuba_crab_legs.jpg" target="_blank" rel="noreferrer">松葉蟹</a>
+            <a href="https://commons.wikimedia.org/wiki/File:Aristaeopsis_edwardsiana-Carabineros.jpg" target="_blank" rel="noreferrer">天使紅蝦</a>
+            <a href="https://commons.wikimedia.org/wiki/File:Scallops_Sashimi_(5047168186).jpg" target="_blank" rel="noreferrer">干貝</a>
+            <a href="https://commons.wikimedia.org/wiki/File:Epinephelus_lanceolatus.jpeg" target="_blank" rel="noreferrer">龍膽石斑</a>
+        </p>
+    </footer>
+
+    <div id="aiModal" class="modal" aria-hidden="true">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="close-btn" type="button" onclick="closeModal()" aria-label="關閉分析視窗">&times;</button>
+            <p class="eyebrow">AI Ingredient Insight</p>
+            <h2 id="modalTitle">AI 食材分析</h2>
+            <div id="modalResult">AI 分析中 ...</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
